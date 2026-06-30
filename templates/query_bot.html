@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Chat Advanced</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    background: #343541;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    background: #202123;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.new-chat {
+    background: #19c37d;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 15px;
+}
+
+.chat-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.chat-item {
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 8px;
+    background: #2a2b32;
+}
+
+.chat-item.active {
+    background: #444654;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.message {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    max-width: 70%;
+    white-space: pre-wrap;
+}
+
+.user { background: #0d6efd; align-self: flex-end; }
+.bot { background: #444654; align-self: flex-start; }
+
+.input-area {
+    padding: 15px;
+    background: #40414f;
+}
+
+.input-box { display: flex; gap: 10px; }
+.input-box input {
+    flex: 1; padding: 12px; border-radius: 8px; border: none;
+    background: #555; color: white;
+}
+
+.input-box button {
+    padding: 10px 20px; border-radius: 8px; border: none;
+    background: #19c37d; color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="new-chat" onclick="createNewChat()">+ New Chat</div>
+    <div id="chatList" class="chat-list"></div>
+</div>
+
+<div class="main">
+    <div id="chatBox" class="chat-box"></div>
+
+    <div class="input-area">
+        <div class="input-box">
+            <input type="text" id="userInput" placeholder="Send a message...">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script>
+let chats = JSON.parse(localStorage.getItem("chats")) || {};
+let currentChatId = null;
+
+function saveChats() {
+    localStorage.setItem("chats", JSON.stringify(chats));
+}
+
+function createNewChat() {
+    const id = Date.now();
+    chats[id] = { title: "New Chat", messages: [] };
+    currentChatId = id;
+    saveChats();
+    renderChats();
+    renderMessages();
+}
+
+function deleteChat(id) {
+    if (!confirm("Delete this chat?")) return;
+
+    delete chats[id];
+
+    // switch to another chat
+    const remaining = Object.keys(chats);
+    currentChatId = remaining.length ? remaining[0] : null;
+
+    saveChats();
+    renderChats();
+    renderMessages();
+}
+
+function renderChats() {
+    let chatList = document.getElementById("chatList");
+    chatList.innerHTML = "";
+
+    for (let id in chats) {
+        let div = document.createElement("div");
+        div.className = "chat-item d-flex justify-content-between align-items-center " + (id == currentChatId ? "active" : "");
+
+        let title = document.createElement("span");
+        title.innerText = chats[id].title;
+        title.style.cursor = "pointer";
+
+        title.onclick = () => {
+            currentChatId = id;
+            renderChats();
+            renderMessages();
+        };
+
+        let delBtn = document.createElement("span");
+        delBtn.innerHTML = "🗑";
+        delBtn.style.cursor = "pointer";
+        delBtn.style.opacity = "0.6";
+
+        delBtn.onclick = (e) => {
+            e.stopPropagation(); // prevent opening chat
+            deleteChat(id);
+        };
+
+        div.appendChild(title);
+        div.appendChild(delBtn);
+        chatList.appendChild(div);
+    }
+}
+
+function renderMessages() {
+    let chatBox = document.getElementById("chatBox");
+    chatBox.innerHTML = "";
+
+    if (!currentChatId) {
+        chatBox.innerHTML = "<p class='text-center text-muted'>No chats available</p>";
+        return;
+    }
+
+    chats[currentChatId].messages.forEach(msg => {
+        chatBox.innerHTML += `<div class="message ${msg.role}">${msg.content}</div>`;
+    });
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function sendMessage() {
+    let input = document.getElementById("userInput");
+    let text = input.value.trim();
+
+    if (!text || !currentChatId) return;
+
+    chats[currentChatId].messages.push({ role: "user", content: text });
+
+    // auto title
+    if (chats[currentChatId].messages.length === 1) {
+        chats[currentChatId].title = text.substring(0, 20);
+    }
+
+    renderMessages();
+    saveChats();
+
+    fetch("/ask_query", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            message: text,
+            chat_id: currentChatId
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        chats[currentChatId].messages.push({
+            role: "bot",
+            content: data.response
+        });
+        renderMessages();
+        saveChats();
+    });
+
+    input.value = "";
+}
+
+// ✅ FIXED ENTER KEY (moved outside sendMessage)
+document.getElementById("userInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+    }
+});
+
+// INIT
+createNewChat();
+renderChats();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile Setup</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: flex-end; /* 👉 right side */
+            align-items: center;
+            padding-right: 80px;
+
+            /* 🔥 Background image */
+            background: 
+                
+                url("{{ url_for('static', filename='images/hirely.jpeg') }}") 
+                no-repeat center center/cover;
+                background-size:95% ;
+                background-position: #0b1d2a;
+        }
+
+        .container {
+            width: 400px;
+            background: rgba(255, 255, 255, 0.95); /* slight glass effect */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin: 10px 0 5px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        input, select {
+            padding: 10px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            background: #0d3b66;
+            color: white;
+            font-size: 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #092a4d;
+        }
+
+        .resume-upload {
+            margin-top: 10px;
+        }
+
+        /* 📱 Mobile responsive */
+        @media (max-width: 768px) {
+            body {
+                justify-content: center;
+                padding-right: 0;
+            }
+
+            .container {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Set Up Your Profile</h2>
+
+        <form action="{{ url_for('profile') }}" method="POST" enctype="multipart/form-data">
+
+            <label>Full Name:</label>
+            <input type="text" name="name" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" required>
+
+            <label>Role Applying For:</label>
+            <select name="role" required>
+                <option value="">Select Role</option>
+                <option>Data Scientist</option>
+                <option>Software Engineer</option>
+                <option>Product Manager</option>
+                <option>Designer</option>
+            </select>
+
+            <label>Experience Level:</label>
+            <select name="experience" required>
+                <option value="">Select Level</option>
+                <option>Fresher</option>
+                <option>1-3 years</option>
+                <option>3-5 years</option>
+                <option>5+ years</option>
+            </select>
+
+            <label>Upload Resume:</label>
+            <input type="file" name="resume" class="resume-upload" accept=".pdf,.doc,.docx">
+
+            <button type="submit">Save Profile & Start Interview</button>
+        </form>
+    </div>
+
+    
+
+</body>
+</html>

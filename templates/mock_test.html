@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mock Test</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+/* Header */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+/* Question */
+.question {
+    margin-bottom: 20px;
+}
+
+/* Options */
+label {
+    display: block;
+    padding: 10px;
+    border-radius: 8px;
+    background: #f8f9fa;
+    margin: 5px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+label:hover {
+    background: #e9ecef;
+}
+
+/* Radio */
+input[type="radio"] {
+    margin-right: 10px;
+}
+
+/* Button */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Select */
+select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+    width: 100%;
+}
+
+/* Timer */
+.timer-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timer {
+    font-weight: bold;
+    color: #ff4d4d;
+}
+
+/* Progress */
+progress {
+    width: 100%;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+</style>
+
+<script>
+let timer;
+
+function startTimer(seconds) {
+    let timeLeft = seconds;
+    const timerEl = document.getElementById("timer");
+    const progressBar = document.getElementById("progressBar");
+
+    timerEl.innerText = timeLeft;
+    progressBar.max = seconds;
+    progressBar.value = seconds;
+
+    timer = setInterval(() => {
+        timeLeft--;
+        timerEl.innerText = timeLeft;
+        progressBar.value = timeLeft;
+
+        if(timeLeft <= 0){
+            clearInterval(timer);
+            alert("⏰ Time's up! Submitting...");
+            document.getElementById("testForm").submit();
+        }
+    }, 1000);
+}
+
+window.onload = function(){
+    const questionsContainer = document.getElementById("questionsContainer");
+    if(questionsContainer && questionsContainer.children.length > 0){
+        document.getElementById("progressContainer").style.display = "block";
+        startTimer(300);
+    }
+};
+
+function startTest() {
+    const level = document.getElementById("level").value;
+    if(!level) return alert("Please select a level!");
+    document.getElementById("levelForm").submit();
+}
+</script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📝 Mock Test</h2>
+
+<!-- LEVEL SELECTION -->
+{% if not level %}
+<div class="card">
+    <form id="levelForm" method="GET" action="{{ url_for('mock_test') }}">
+        <label>Select Difficulty Level</label>
+        <select name="level" id="level">
+            <option value="">-- Select Level --</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+        </select>
+        <br><br>
+        <button type="button" onclick="startTest()">Start Test</button>
+    </form>
+</div>
+{% endif %}
+
+<!-- TIMER -->
+<div id="progressContainer" class="card" style="display:none;">
+    <div class="timer-box">
+        <span>⏱ Time Left:</span>
+        <span id="timer" class="timer">300</span>
+    </div>
+    <progress id="progressBar" value="300"></progress>
+</div>
+
+<!-- QUESTIONS -->
+{% if level and questions %}
+<form method="POST" id="testForm">
+    <div id="questionsContainer">
+
+        {% for q in questions %}
+        <div class="card question">
+            <p><strong>{{ loop.index }}. {{ q.question }}</strong></p>
+
+            {% set q_index = loop.index0 %}
+            {% for option in q.options %}
+            <label>
+                <input type="radio" name="q{{ q_index }}" value="{{ option }}" required>
+                {{ option }}
+            </label>
+            {% endfor %}
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div style="text-align:center;">
+        <button type="submit">Submit Test</button>
+    </div>
+</form>
+{% endif %}
+
+</div>
+
+</body>
+</html>

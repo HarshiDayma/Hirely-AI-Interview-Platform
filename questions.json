@@ -1,0 +1,1004 @@
+qb= {
+
+    "Data Scientist": {
+        "easy": [
+        {
+        "question": "What is the mean of the dataset [1, 2, 3, 4, 5]?",
+        "options": ["2", "3", "4", "5"],
+        "answer": "3"
+       },
+       {
+        "question": "Which Python library is primarily used for data manipulation and analysis?",
+        "options": ["NumPy", "Pandas", "Matplotlib", "Seaborn"],
+        "answer": "Pandas"
+       },
+       {
+        "question": "What does CSV stand for?",
+        "options": [
+            "Comma Separated Values",
+            "Computer Saved Values",
+            "Column Separated Version",
+            "Character Separated Values"
+        ],
+        "answer": "Comma Separated Values"
+        },
+        {
+        "question": "Which type of chart is best suited for visualizing categorical data?",
+        "options": ["Bar chart", "Histogram", "Scatter plot", "Line chart"],
+        "answer": "Bar chart"
+        },
+        {
+        "question": "What is the median of the dataset [1, 3, 3, 6, 7, 8, 9]?",
+        "options": ["5", "6", "7", "3"],
+        "answer": "6"
+        },
+        {
+        "question": "Which Pandas function is used to calculate correlation between variables?",
+        "options": ["corr()", "cov()", "mean()", "describe()"],
+        "answer": "corr()"
+    },
+    {
+        "question": "Which Python library is mainly used for numerical computations?",
+        "options": ["NumPy", "Pandas", "Scikit-learn", "Matplotlib"],
+        "answer": "NumPy"
+    },
+       { "question": "What does supervised learning involve?",
+        "options": [
+            "Training with labeled data",
+            "Training with unlabeled data",
+            "Random predictions",
+            "Only data visualization"
+        ],
+        "answer": "Training with labeled data"
+    },
+    {
+        "question": "Which metric is commonly used to evaluate classification models?",
+        "options": ["Accuracy", "MSE", "RMSE", "Variance"],
+        "answer": "Accuracy"
+    },
+    {
+        "question": "Which data type is typically used to represent categorical variables in Pandas?",
+        "options": ["int", "float", "object", "bool"],
+        "answer": "object"
+    },
+    {
+        "question": "What does NLP stand for in data science?",
+        "options": [
+            "Natural Language Processing",
+            "Network Layer Protocol",
+            "Neural Learning Process",
+            "Number Logic Programming"
+        ],
+        "answer": "Natural Language Processing"
+    },
+    {
+        "question": "Which plot is best for showing the distribution of a continuous variable?",
+        "options": ["Histogram", "Pie chart", "Line chart", "Bar chart"],
+        "answer": "Histogram"
+    },
+    {
+        "question": "What is a common technique to handle missing data?",
+        "options": ["Imputation", "Scaling", "Normalization", "Encoding"],
+        "answer": "Imputation"
+    },
+    {
+        "question": "Which of the following is a supervised learning algorithm?",
+        "options": ["Linear Regression", "K-Means", "PCA", "Apriori"],
+        "answer": "Linear Regression"
+    },
+    {
+        "question": "What information does a box plot provide?",
+        "options": [
+            "Outliers and quartiles",
+            "Only mean value",
+            "Only variance",
+            "Correlation"
+        ],
+        "answer": "Outliers and quartiles"
+    },
+    {
+        "question": "Which function is used to split a dataset into training and testing sets?",
+        "options": [
+            "train_test_split()",
+            "split_data()",
+            "divide_data()",
+            "random_split()"
+        ],
+        "answer": "train_test_split()"
+    },
+    {
+        "question": "Which algorithm is commonly used for clustering tasks?",
+        "options": ["K-Means", "Decision Tree", "Linear Regression", "Logistic Regression"],
+        "answer": "K-Means"
+    },
+    {
+        "question": "Which metric is typically used to evaluate regression models?",
+        "options": ["MSE", "Accuracy", "Precision", "Recall"],
+        "answer": "MSE"
+    },
+    {
+        "question": "Which library is widely used for machine learning in Python?",
+        "options": ["Scikit-learn", "NumPy", "Pandas", "Matplotlib"],
+        "answer": "Scikit-learn"
+    },
+    {
+        "question": "Which type of plot is used to show the relationship between two numerical variables?",
+        "options": ["Scatter plot", "Histogram", "Bar chart", "Box plot"],
+        "answer": "Scatter plot"
+    }
+],
+        "medium": [
+    {
+        "question": "Which technique is commonly used to reduce overfitting in decision trees?",
+        "options": ["Pruning", "Feature Scaling", "PCA", "Normalization"],
+        "answer": "Pruning"
+    },
+    {
+        "question": "What is the purpose of regularization in machine learning?",
+        "options": [
+            "To penalize large model weights",
+            "To normalize data",
+            "To clean data",
+            "To increase dataset size"
+        ],
+        "answer": "To penalize large model weights"
+    },
+    {
+        "question": "Which distance metric is most commonly used in the K-Nearest Neighbors algorithm?",
+        "options": ["Euclidean Distance", "Manhattan Distance", "Cosine Similarity", "Hamming Distance"],
+        "answer": "Euclidean Distance"
+    },
+    {
+        "question": "Which technique is primarily used for dimensionality reduction?",
+        "options": ["PCA", "KNN", "Decision Tree", "Random Forest"],
+        "answer": "PCA"
+    },
+    {
+        "question": "What does the ROC curve represent?",
+        "options": [
+            "True Positive Rate vs False Positive Rate",
+            "Accuracy vs Precision",
+            "Loss vs Epochs",
+            "Variance vs Bias"
+        ],
+        "answer": "True Positive Rate vs False Positive Rate"
+    },
+    {
+        "question": "Which of the following is an ensemble learning method?",
+        "options": ["Random Forest", "Linear Regression", "KNN", "PCA"],
+        "answer": "Random Forest"
+    },
+    {
+        "question": "What is the role of an activation function in neural networks?",
+        "options": [
+            "To introduce non-linearity",
+            "To normalize input data",
+            "To reduce overfitting",
+            "To split data"
+        ],
+        "answer": "To introduce non-linearity"
+    },
+    {
+        "question": "Which technique is commonly used for converting text into numerical features?",
+        "options": ["TF-IDF", "PCA", "K-Means", "MinMax Scaling"],
+        "answer": "TF-IDF"
+    },
+    {
+        "question": "What is the purpose of the elbow method in clustering?",
+        "options": [
+            "To determine the optimal number of clusters (k)",
+            "To normalize data",
+            "To reduce dimensions",
+            "To evaluate accuracy"
+        ],
+        "answer": "To determine the optimal number of clusters (k)"
+    },
+    {
+        "question": "Which regression algorithm is used for binary classification problems?",
+        "options": ["Logistic Regression", "Linear Regression", "Random Forest", "KNN"],
+        "answer": "Logistic Regression"
+    },
+    {
+        "question": "Which metric is commonly used to evaluate clustering quality?",
+        "options": ["Silhouette Score", "Accuracy", "Precision", "Recall"],
+        "answer": "Silhouette Score"
+    },
+    {
+        "question": "What is the main purpose of cross-validation?",
+        "options": [
+            "To evaluate model performance on multiple data splits",
+            "To train the model once",
+            "To normalize features",
+            "To remove outliers"
+        ],
+        "answer": "To evaluate model performance on multiple data splits"
+    },
+    {
+        "question": "Which optimizer is widely used in deep learning models?",
+        "options": ["Adam", "Random Forest", "Gradient Boosting", "Linear Regression"],
+        "answer": "Adam"
+    },
+    {
+        "question": "What is a confusion matrix used for?",
+        "options": [
+            "Evaluating classification performance",
+            "Measuring regression error",
+            "Scaling features",
+            "Reducing dimensions"
+        ],
+        "answer": "Evaluating classification performance"
+    },
+    {
+        "question": "Which method reduces dimensionality while preserving maximum variance?",
+        "options": ["PCA", "K-Means", "Decision Tree", "Linear Regression"],
+        "answer": "PCA"
+    },
+    {
+        "question": "Which Python library is commonly used for deep learning applications?",
+        "options": ["TensorFlow", "Pandas", "Matplotlib", "NumPy"],
+        "answer": "TensorFlow"
+    },
+    {
+        "question": "Which metric is most suitable for evaluating imbalanced classification problems?",
+        "options": ["F1-Score", "Accuracy", "MSE", "Variance"],
+        "answer": "F1-Score"
+    },
+    {
+        "question": "Which technique is used to convert categorical variables into numerical format?",
+        "options": ["One-Hot Encoding", "Scaling", "Normalization", "Imputation"],
+        "answer": "One-Hot Encoding"
+    },
+    {
+        "question": "What is gradient descent used for?",
+        "options": [
+            "Optimizing model parameters",
+            "Clustering data",
+            "Normalizing features",
+            "Sampling data"
+        ],
+        "answer": "Optimizing model parameters"
+    },
+    {
+        "question": "Which activation function helps mitigate the vanishing gradient problem?",
+        "options": ["ReLU", "Sigmoid", "Tanh", "Linear"],
+        "answer": "ReLU"
+    }
+],
+        "hard": [
+            {"question": "What is L1 regularization?", "options": ["Sum of absolute weights penalty", "Sum of squares penalty", "Tree pruning", "Scaling"], "answer": "Sum of absolute weights penalty"},
+            {"question": "Which kernel is used in SVM for non-linear data?", "options": ["RBF", "Linear", "Polynomial", "Sigmoid"], "answer": "RBF"},
+            {"question": "What is dropout in neural networks?", "options": ["Randomly disable neurons", "Regularization term", "Optimization method", "Feature selection"], "answer": "Randomly disable neurons"},
+            {"question": "Which metric measures regression goodness-of-fit?", "options": ["R-squared", "Accuracy", "F1-Score", "Silhouette"], "answer": "R-squared"},
+            {"question": "What is TF-IDF?", "options": ["Term Frequency-Inverse Document Frequency", "Text Feature ID Function", "Tree Frequency IDF", "Term Feature Data"], "answer": "Term Frequency-Inverse Document Frequency"},
+            {"question": "Which optimizer adapts learning rate per parameter?", "options": ["Adam", "SGD", "RMSProp", "Adagrad"], "answer": "Adam"},
+            {"question": "What is batch normalization?", "options": ["Normalize hidden layer output", "Normalize input data", "Reduce variance", "Feature scaling"], "answer": "Normalize hidden layer output"},
+            {"question": "Which method reduces overfitting in random forests?", "options": ["Bootstrap aggregation", "Scaling", "Normalization", "PCA"], "answer": "Bootstrap aggregation"},
+            {"question": "Which loss is used in multi-class classification?", "options": ["Cross-Entropy", "MSE", "MAE", "Huber"], "answer": "Cross-Entropy"},
+            {"question": "What is the difference between bagging and boosting?", "options": ["Bagging reduces variance, Boosting reduces bias", "Bagging reduces bias, Boosting reduces variance", "Both reduce bias", "Both reduce variance"], "answer": "Bagging reduces variance, Boosting reduces bias"},
+            {"question": "Which method is used for feature selection?", "options": ["Recursive Feature Elimination", "PCA", "Normalization", "Imputation"], "answer": "Recursive Feature Elimination"},
+            {"question": "What is word embedding?", "options": ["Vector representation of words", "Text normalization", "Bag-of-words", "TF-IDF"], "answer": "Vector representation of words"},
+            {"question": "What is early stopping in training?", "options": ["Stop training to prevent overfitting", "Stop gradient", "Stop scaling", "Stop data cleaning"], "answer": "Stop training to prevent overfitting"},
+            {"question": "What is hyperparameter tuning?", "options": ["Optimizing model parameters manually", "Scaling data", "Normalization", "Imputation"], "answer": "Optimizing model parameters manually"},
+            {"question": "Which is a generative model?", "options": ["GAN", "SVM", "Linear Regression", "Decision Tree"], "answer": "GAN"},
+            {"question": "What is attention mechanism in NLP?", "options": ["Focus on important words in sequence", "Random word selection", "Feature scaling", "Normalization"], "answer": "Focus on important words in sequence"},
+            {"question": "Which method prevents vanishing gradient?", "options": ["ReLU", "Sigmoid", "Tanh", "Softmax"], "answer": "ReLU"},
+            {"question": "Which distance metric is sensitive to outliers?", "options": ["Euclidean", "Manhattan", "Cosine", "Hamming"], "answer": "Euclidean"},
+            {"question": "Which algorithm is used for anomaly detection?", "options": ["Isolation Forest", "Linear Regression", "Decision Tree", "KNN"], "answer": "Isolation Forest"},
+            {"question": "Which technique is used for sequence modeling?", "options": ["RNN/LSTM", "PCA", "K-Means", "Random Forest"], "answer": "RNN/LSTM"}
+        ]
+    },
+
+        "Software Engineer" : {
+    "easy": [
+    {
+        "question": "Which language is primarily used for structuring web pages?",
+        "options": ["Python", "HTML", "C++", "Java"],
+        "answer": "HTML"
+    },
+    {
+        "question": "What does CSS stand for?",
+        "options": [
+            "Cascading Style Sheets",
+            "Computer Style Sheets",
+            "Creative Style Sheets",
+            "Colorful Style Sheets"
+        ],
+        "answer": "Cascading Style Sheets"
+    },
+    {
+        "question": "Which language is commonly used for backend development?",
+        "options": ["Python", "HTML", "CSS", "JavaScript"],
+        "answer": "Python"
+    },
+    {
+        "question": "Which symbol is used for comments in Python?",
+        "options": ["#", "//", "/* */", "<!-- -->"],
+        "answer": "#"
+    },
+    {
+        "question": "Which of the following are valid Python data types?",
+        "options": ["String", "Integer", "List", "All of the above"],
+        "answer": "All of the above"
+    },
+    {
+        "question": "Which operator is used to check equality in Python?",
+        "options": ["=", "==", "===", "!="],
+        "answer": "=="
+    },
+    {
+        "question": "Which loop is used to iterate over sequences in Python?",
+        "options": ["for", "while", "do-while", "loop"],
+        "answer": "for"
+    },
+    {
+        "question": "Which of the following is a version control system?",
+        "options": ["Git", "Python", "Docker", "Flask"],
+        "answer": "Git"
+    },
+    {
+        "question": "What does API stand for?",
+        "options": [
+            "Application Programming Interface",
+            "Application Program Interaction",
+            "App Programming Interface",
+            "Application Protocol Interface"
+        ],
+        "answer": "Application Programming Interface"
+    },
+    {
+        "question": "Which keyword is used to define a function in Python?",
+        "options": ["def", "function", "func", "define"],
+        "answer": "def"
+    },
+    {
+        "question": "Which HTML tag is used to create a hyperlink?",
+        "options": ["<a>", "<link>", "<href>", "<hyper>"],
+        "answer": "<a>"
+    },
+    {
+        "question": "Which HTTP method is used to send data from client to server?",
+        "options": ["POST", "GET", "PUT", "DELETE"],
+        "answer": "POST"
+    },
+    {
+        "question": "Which of the following is a frontend library?",
+        "options": ["React", "Django", "Flask", "Node.js"],
+        "answer": "React"
+    },
+    {
+        "question": "Which Python keywords are used for exception handling?",
+        "options": ["try", "except", "finally", "All of the above"],
+        "answer": "All of the above"
+    },
+    {
+        "question": "Which data structure stores data in key-value pairs?",
+        "options": ["Dictionary", "List", "Tuple", "Set"],
+        "answer": "Dictionary"
+    },
+    {
+        "question": "What is the output of print(2 + 3 * 4)?",
+        "options": ["20", "14", "24", "None"],
+        "answer": "14"
+    },
+    {
+        "question": "Which of the following is an interpreted programming language?",
+        "options": ["Python", "C++", "Java", "C"],
+        "answer": "Python"
+    },
+    {
+        "question": "Which HTML tag is used to define a paragraph?",
+        "options": ["<p>", "<div>", "<span>", "<para>"],
+        "answer": "<p>"
+    },
+    {
+        "question": "Which data structure is used to store multiple items in Python?",
+        "options": ["List", "Integer", "Float", "String"],
+        "answer": "List"
+    },
+    {
+        "question": "Which operator is used for multiplication in Python?",
+        "options": ["*", "x", "%", "**"],
+        "answer": "*"
+    }
+],
+    "medium": [
+    {
+        "question": "Which algorithm is commonly used to find the shortest path in a graph?",
+        "options": ["Dijkstra", "Merge Sort", "Quick Sort", "Binary Search"],
+        "answer": "Dijkstra"
+    },
+    {
+        "question": "Which algorithm has a time complexity of O(n log n)?",
+        "options": ["Merge Sort", "Linear Search", "Binary Search", "Insertion Sort"],
+        "answer": "Merge Sort"
+    },
+    {
+        "question": "Which of the following is a NoSQL database?",
+        "options": ["MongoDB", "MySQL", "PostgreSQL", "SQLite"],
+        "answer": "MongoDB"
+    },
+    {
+        "question": "Which HTTP status code indicates a successful request?",
+        "options": ["200", "404", "500", "302"],
+        "answer": "200"
+    },
+    {
+        "question": "Which sorting algorithm is in-place?",
+        "options": ["Quick Sort", "Merge Sort", "Counting Sort", "Radix Sort"],
+        "answer": "Quick Sort"
+    },
+    {
+        "question": "Which data structure follows FIFO (First In First Out)?",
+        "options": ["Queue", "Stack", "Linked List", "Tree"],
+        "answer": "Queue"
+    },
+    {
+        "question": "Which language is primarily used for Android development?",
+        "options": ["Java", "Swift", "Python", "C#"],
+        "answer": "Java"
+    },
+    {
+        "question": "What is the time complexity of binary search?",
+        "options": ["O(log n)", "O(n)", "O(n²)", "O(1)"],
+        "answer": "O(log n)"
+    },
+    {
+        "question": "Which SQL clause is used to filter records?",
+        "options": ["WHERE", "SELECT", "FROM", "JOIN"],
+        "answer": "WHERE"
+    },
+    {
+        "question": "Which design pattern ensures only one instance of a class exists?",
+        "options": ["Singleton", "Factory", "Observer", "Decorator"],
+        "answer": "Singleton"
+    },
+    {
+        "question": "Which Python feature allows flexible function arguments?",
+        "options": ["*args and **kwargs", "Lambda", "Decorator", "Class"],
+        "answer": "*args and **kwargs"
+    },
+    {
+        "question": "Which data structure is used in balanced binary search trees?",
+        "options": ["AVL Tree", "BST", "Linked List", "Heap"],
+        "answer": "AVL Tree"
+    },
+    {
+        "question": "Which HTTP method is idempotent?",
+        "options": ["PUT", "POST", "DELETE", "PATCH"],
+        "answer": "PUT"
+    },
+    {
+        "question": "Which protocol is secure for web communication?",
+        "options": ["HTTPS", "HTTP", "FTP", "SMTP"],
+        "answer": "HTTPS"
+    },
+    {
+        "question": "Which operator merges dictionaries in Python 3.9+?",
+        "options": ["|", "+", "&", "^"],
+        "answer": "|"
+    },
+    {
+        "question": "Which Python method reads a file line by line?",
+        "options": ["readline()", "read()", "readlines()", "open()"],
+        "answer": "readline()"
+    },
+    {
+        "question": "Which method removes duplicates while preserving order?",
+        "options": ["dict.fromkeys()", "set()", "list()", "sort()"],
+        "answer": "dict.fromkeys()"
+    },
+    {
+        "question": "Which data structure is used for recursion call stack?",
+        "options": ["Stack", "Queue", "Heap", "Linked List"],
+        "answer": "Stack"
+    },
+    {
+        "question": "How can multiple exceptions be handled in Python?",
+        "options": [
+            "except (Exception1, Exception2):",
+            "except Exception1, Exception2:",
+            "try:",
+            "finally:"
+        ],
+        "answer": "except (Exception1, Exception2):"
+    },
+    {
+        "question": "Which function is used to check the type of a variable in Python?",
+        "options": ["type()", "isinstance()", "id()", "len()"],
+        "answer": "type()"
+    }
+],
+
+"hard": [
+    {
+        "question": "Which sorting algorithm guarantees O(n log n) in the worst case?",
+        "options": ["Heap Sort", "Quick Sort", "Merge Sort", "Bubble Sort"],
+        "answer": "Heap Sort"
+    },
+    {
+        "question": "Which technique helps prevent deadlocks in multithreading?",
+        "options": ["Resource Ordering", "Locking", "Semaphore", "Mutex"],
+        "answer": "Resource Ordering"
+    },
+    {
+        "question": "Which technique is used to resolve hash collisions?",
+        "options": ["Chaining", "Direct Addressing", "Sorting", "Searching"],
+        "answer": "Chaining"
+    },
+    {
+        "question": "Which data structure represents a non-blocking concurrent queue?",
+        "options": ["Lock-free queue", "Blocking queue", "Stack", "Heap"],
+        "answer": "Lock-free queue"
+    },
+    {
+        "question": "Which data structure is used in Dijkstra's algorithm priority queue?",
+        "options": ["Min-Heap", "Max-Heap", "Array", "Linked List"],
+        "answer": "Min-Heap"
+    },
+    {
+        "question": "Which HTTP status code indicates a server error?",
+        "options": ["500", "404", "200", "302"],
+        "answer": "500"
+    },
+    {
+        "question": "Which design pattern encapsulates a family of algorithms?",
+        "options": ["Strategy", "Observer", "Singleton", "Decorator"],
+        "answer": "Strategy"
+    },
+    {
+        "question": "Which Python decorator preserves function metadata?",
+        "options": ["functools.wraps", "staticmethod", "classmethod", "property"],
+        "answer": "functools.wraps"
+    },
+    {
+        "question": "Which Python feature enables lazy evaluation?",
+        "options": ["Generator", "List Comprehension", "Lambda", "Decorator"],
+        "answer": "Generator"
+    },
+    {
+        "question": "Which search algorithm uses heuristics?",
+        "options": ["A* Search", "Binary Search", "DFS", "BFS"],
+        "answer": "A* Search"
+    },
+    {
+        "question": "How do you start a new thread in Python?",
+        "options": [
+            "threading.Thread(target=func).start()",
+            "start_thread()",
+            "run()",
+            "spawn()"
+        ],
+        "answer": "threading.Thread(target=func).start()"
+    },
+    {
+        "question": "Which garbage collection method uses reference counting?",
+        "options": ["Reference Counting", "Mark and Sweep", "Generational GC", "All"],
+        "answer": "Reference Counting"
+    },
+    {
+        "question": "Which operation is fundamental in RSA encryption?",
+        "options": ["Modular exponentiation", "Bubble Sort", "Binary Search", "Merge Sort"],
+        "answer": "Modular exponentiation"
+    },
+    {
+        "question": "Which technique prevents SQL injection attacks?",
+        "options": ["Parameterized Queries", "String concatenation", "Dynamic SQL", "None"],
+        "answer": "Parameterized Queries"
+    },
+    {
+        "question": "Which algorithm finds strongly connected components in a graph?",
+        "options": ["Kosaraju", "Dijkstra", "Prim", "Kruskal"],
+        "answer": "Kosaraju"
+    },
+    {
+        "question": "Which Python module is used for multithreading?",
+        "options": ["threading", "multiprocessing", "asyncio", "queue"],
+        "answer": "threading"
+    },
+    {
+        "question": "Which rules are used to maintain balance in a Red-Black Tree?",
+        "options": ["Red-Black Insertion Rules", "AVL Rotation", "Heapify", "Merge"],
+        "answer": "Red-Black Insertion Rules"
+    },
+    {
+        "question": "Which HTTP header specifies allowed methods in CORS?",
+        "options": ["Access-Control-Allow-Methods", "Content-Type", "Authorization", "Accept"],
+        "answer": "Access-Control-Allow-Methods"
+    },
+    {
+        "question": "Which data structure is used in Kruskal’s algorithm?",
+        "options": ["Union-Find", "DFS", "BFS", "Heap"],
+        "answer": "Union-Find"
+    },
+    {
+        "question": "Which technique helps avoid race conditions in multithreading?",
+        "options": ["Locking", "Global Variables", "Print Statements", "Recursion"],
+        "answer": "Locking"
+    }
+],
+
+    "Product Manager": {
+            "easy": [
+        {
+            "question": "What is the primary responsibility of a Product Manager?",
+            "options": ["Design UI", "Write code", "Define product vision", "Run marketing campaigns"],
+            "answer": "Define product vision"
+        },
+        {
+            "question": "Which framework is used to understand user needs?",
+            "options": ["Agile", "Waterfall", "Jobs to be Done", "Lean Canvas"],
+            "answer": "Jobs to be Done"
+        },
+        {
+            "question": "What does MVP stand for?",
+            "options": ["Most Valuable Product", "Minimum Viable Product", "Maximum Value Proposition", "Market Validation Plan"],
+            "answer": "Minimum Viable Product"
+        },
+        {
+            "question": "Which metric measures how actively users engage with a product?",
+            "options": ["Churn rate", "Engagement", "ROI", "Profit"],
+            "answer": "Engagement"
+        },
+        {
+            "question": "Which tool is commonly used for product roadmap planning?",
+            "options": ["Jira", "Trello", "Aha!", "Slack"],
+            "answer": "Aha!"
+        },
+        {
+            "question": "Which document outlines product features and requirements?",
+            "options": ["PRD", "MRD", "BRD", "All of the above"],
+            "answer": "PRD"
+        },
+        {
+            "question": "What is a user persona?",
+            "options": ["A real user", "A hypothetical user profile", "A company executive", "An investor"],
+            "answer": "A hypothetical user profile"
+        },
+        {
+            "question": "What is the purpose of A/B testing?",
+            "options": ["Comparing two versions", "Marketing campaigns", "UI design", "Hiring"],
+            "answer": "Comparing two versions"
+        },
+        {
+            "question": "Which metric indicates daily product usage?",
+            "options": ["Daily Active Users", "Salary", "UI color", "Meeting count"],
+            "answer": "Daily Active Users"
+        },
+        {
+            "question": "Why are product roadmaps created?",
+            "options": ["To plan product future", "To write code", "To design logos", "To hire team"],
+            "answer": "To plan product future"
+        },
+        {
+            "question": "Which activity involves prioritizing features?",
+            "options": ["Backlog grooming", "Sprint planning", "Code review", "Design sprint"],
+            "answer": "Backlog grooming"
+        },
+        {
+            "question": "What is the correct format of a user story?",
+            "options": [
+                "As a user, I want [goal], so that [benefit]",
+                "Story writing format",
+                "Technical document",
+                "None of the above"
+            ],
+            "answer": "As a user, I want [goal], so that [benefit]"
+        },
+        {
+            "question": "Which stage comes first in the product lifecycle?",
+            "options": ["Launch", "Ideation", "Marketing", "Support"],
+            "answer": "Ideation"
+        },
+        {
+            "question": "Which tool is widely used for product analytics?",
+            "options": ["Mixpanel", "Photoshop", "Excel", "Word"],
+            "answer": "Mixpanel"
+        },
+        {
+            "question": "What does a customer journey map show?",
+            "options": ["User steps and experience", "Company structure", "Design workflow", "Marketing plan"],
+            "answer": "User steps and experience"
+        },
+        {
+            "question": "Which is an Agile artifact?",
+            "options": ["Sprint backlog", "Logo design", "Wireframe", "Marketing plan"],
+            "answer": "Sprint backlog"
+        },
+        {
+            "question": "What are wireframes used for?",
+            "options": ["UI structure design", "Backend logic", "Marketing", "Finance"],
+            "answer": "UI structure design"
+        },
+        {
+            "question": "Who is responsible for the product roadmap?",
+            "options": ["Product Manager", "Developer", "Designer", "CEO"],
+            "answer": "Product Manager"
+        },
+        {
+            "question": "Which metric indicates user retention?",
+            "options": ["Churn rate", "New signups", "Revenue", "Employee count"],
+            "answer": "Churn rate"
+        },
+        {
+            "question": "Which method is used to collect user feedback?",
+            "options": ["Surveys", "Coding", "Designing", "Hiring"],
+            "answer": "Surveys"
+        }
+    ],
+
+    "medium": [
+        {
+            "question": "Which framework is used to prioritize features based on importance?",
+            "options": ["MoSCoW", "SWOT", "Porter's Five Forces", "PEST"],
+            "answer": "MoSCoW"
+        },
+        {
+            "question": "What does Net Promoter Score (NPS) measure?",
+            "options": ["Customer loyalty", "Revenue", "Market share", "Team productivity"],
+            "answer": "Customer loyalty"
+        },
+        {
+            "question": "Which framework is used for hypothesis-driven development?",
+            "options": ["Lean Startup", "Waterfall", "Scrum", "Six Sigma"],
+            "answer": "Lean Startup"
+        },
+        {
+            "question": "When is a feature freeze typically done?",
+            "options": ["Before release", "During ideation", "After retirement", "During marketing"],
+            "answer": "Before release"
+        },
+        {
+            "question": "Which model tracks product growth stages?",
+            "options": ["AARRR", "SWOT", "MoSCoW", "RACI"],
+            "answer": "AARRR"
+        },
+        {
+            "question": "What is a key input for roadmap planning?",
+            "options": ["Customer feedback", "Company logo", "Lunch schedule", "Budget report"],
+            "answer": "Customer feedback"
+        },
+        {
+            "question": "Which analysis is used to study competitors?",
+            "options": ["Competitive analysis", "SWOT", "Financial analysis", "Usability testing"],
+            "answer": "Competitive analysis"
+        },
+        {
+            "question": "Which method is used to estimate effort in Agile?",
+            "options": ["Story points", "MoSCoW", "SWOT", "RACI"],
+            "answer": "Story points"
+        },
+        {
+            "question": "What defines product-market fit?",
+            "options": ["Users love and use the product", "Team completes coding", "Marketing starts", "Design is ready"],
+            "answer": "Users love and use the product"
+        },
+        {
+            "question": "Which method helps discover user needs?",
+            "options": ["User interviews", "Code review", "Design sprint", "Audit"],
+            "answer": "User interviews"
+        },
+        {
+            "question": "Which prioritization method compares impact vs effort?",
+            "options": ["Impact vs Effort matrix", "MoSCoW", "SWOT", "RACI"],
+            "answer": "Impact vs Effort matrix"
+        },
+        {
+            "question": "Which framework is used to manage sprints?",
+            "options": ["Scrum", "Lean Startup", "Waterfall", "Six Sigma"],
+            "answer": "Scrum"
+        },
+        {
+            "question": "What does cohort analysis track?",
+            "options": ["User behavior over time", "Revenue", "Employee performance", "Marketing"],
+            "answer": "User behavior over time"
+        },
+        {
+            "question": "Which roadmap shows timelines (quarterly/monthly)?",
+            "options": ["Timeline roadmap", "Kanban board", "Wireframe", "Financial chart"],
+            "answer": "Timeline roadmap"
+        },
+        {
+            "question": "Which metric represents user acquisition?",
+            "options": ["Signups", "Churn rate", "Retention", "Engagement"],
+            "answer": "Signups"
+        },
+        {
+            "question": "Which method quickly validates product ideas?",
+            "options": ["Prototype testing", "Coding", "Design review", "Meeting"],
+            "answer": "Prototype testing"
+        },
+        {
+            "question": "Which method helps identify user pain points?",
+            "options": ["Customer journey mapping", "Kanban board", "SWOT", "RACI"],
+            "answer": "Customer journey mapping"
+        },
+        {
+            "question": "What do OKRs stand for?",
+            "options": ["Objectives and Key Results", "Operational Key Results", "Objective Knowledge Rules", "Output Key Records"],
+            "answer": "Objectives and Key Results"
+        },
+        {
+            "question": "Which analysis identifies valuable customer segments?",
+            "options": ["RFM analysis", "SWOT", "PEST", "A/B testing"],
+            "answer": "RFM analysis"
+        },
+        {
+            "question": "Which roadmap type is flexible and adaptable?",
+            "options": ["Flexible roadmap", "Timeline roadmap", "Wireframe", "Kanban board"],
+            "answer": "Flexible roadmap"
+        }
+    ],
+
+    "hard": [
+    {
+        "question": "Which technique is used to quantitatively evaluate feature value?",
+        "options": ["Weighted scoring model", "MoSCoW", "SWOT", "RACI"],
+        "answer": "Weighted scoring model"
+    },
+    {
+        "question": "Which KPI measures revenue generated per user?",
+        "options": ["ARPU", "NPS", "DAU", "Churn Rate"],
+        "answer": "ARPU"
+    },
+    {
+        "question": "Which method helps identify inefficiencies and bottlenecks in a process?",
+        "options": ["Value stream mapping", "Impact vs Effort", "SWOT", "MoSCoW"],
+        "answer": "Value stream mapping"
+    },
+    {
+        "question": "Which analysis technique is used to predict customer preferences and product success?",
+        "options": ["Conjoint analysis", "SWOT", "Financial audit", "RACI"],
+        "answer": "Conjoint analysis"
+    },
+    {
+        "question": "Which method is used to evaluate trade-offs between different product features?",
+        "options": ["Trade-off analysis", "MoSCoW", "SWOT", "RACI"],
+        "answer": "Trade-off analysis"
+    },
+    {
+        "question": "Which roadmap focuses on achieving measurable goals instead of timelines?",
+        "options": ["Outcome-based roadmap", "Timeline roadmap", "Flexible roadmap", "Kanban board"],
+        "answer": "Outcome-based roadmap"
+    },
+    {
+        "question": "Which technique is used to analyze customer sentiment over time?",
+        "options": ["Sentiment analysis", "SWOT", "RACI", "Financial audit"],
+        "answer": "Sentiment analysis"
+    },
+    {
+        "question": "Which model is used to forecast product adoption in a market?",
+        "options": ["Bass diffusion model", "MoSCoW", "SWOT", "RACI"],
+        "answer": "Bass diffusion model"
+    },
+    {
+        "question": "Which prioritization method ranks features based on opportunity size?",
+        "options": ["Opportunity scoring", "Impact vs Effort", "MoSCoW", "RACI"],
+        "answer": "Opportunity scoring"
+    },
+    {
+        "question": "Which method validates product assumptions using controlled experiments?",
+        "options": ["A/B testing", "User interviews", "SWOT", "RACI"],
+        "answer": "A/B testing"
+    },
+    {
+        "question": "Which segmentation technique groups users based on behavior and value?",
+        "options": ["Behavioral segmentation", "SWOT", "MoSCoW", "RACI"],
+        "answer": "Behavioral segmentation"
+    },
+    {
+        "question": "Which roadmap organizes initiatives around strategic themes?",
+        "options": ["Theme-based roadmap", "Timeline roadmap", "Kanban board", "Wireframe"],
+        "answer": "Theme-based roadmap"
+    },
+    {
+        "question": "Which metric indicates depth of user engagement?",
+        "options": ["Time spent on app", "Revenue", "Signups", "NPS"],
+        "answer": "Time spent on app"
+    },
+    {
+        "question": "Which prioritization framework uses Reach, Impact, Confidence, and Effort?",
+        "options": ["RICE", "MoSCoW", "SWOT", "RACI"],
+        "answer": "RICE"
+    },
+    {
+        "question": "Which method is most effective for validating product-market fit?",
+        "options": ["User surveys and interviews", "Code review", "Wireframing", "SWOT"],
+        "answer": "User surveys and interviews"
+    },
+    {
+        "question": "Which analysis estimates the total value a customer brings over time?",
+        "options": ["Customer Lifetime Value (CLV)", "SWOT", "RACI", "MoSCoW"],
+        "answer": "Customer Lifetime Value (CLV)"
+    },
+    {
+        "question": "Which framework ensures clear role and responsibility alignment across stakeholders?",
+        "options": ["RACI matrix", "SWOT", "MoSCoW", "OKR"],
+        "answer": "RACI matrix"
+    },
+    {
+        "question": "Which method analyzes retention patterns across different user groups?",
+        "options": ["Cohort analysis", "SWOT", "MoSCoW", "RACI"],
+        "answer": "Cohort analysis"
+    },
+    {
+        "question": "Which roadmap approach focuses on experimentation and continuous learning?",
+        "options": ["Test-and-learn roadmap", "Outcome roadmap", "Timeline roadmap", "Kanban board"],
+        "answer": "Test-and-learn roadmap"
+    },
+    {
+        "question": "Which framework prioritizes features by comparing value against risk?",
+        "options": ["Value vs Risk scoring", "MoSCoW", "SWOT", "RACI"],
+        "answer": "Value vs Risk scoring"
+    }
+],
+    
+        "Designer": {
+    "easy": [
+        {"question": "Which tool is commonly used for UI design?", "options": ["Figma", "Python", "Excel", "Slack"], "answer": "Figma"},
+        {"question": "What does UX stand for?", "options": ["User Experience", "Unique Experience", "Ultimate eXperience", "User Example"], "answer": "User Experience"},
+        {"question": "What is a wireframe?", "options": ["A basic layout", "Final design", "Code snippet", "Marketing plan"], "answer": "A basic layout"},
+        {"question": "Which principle focuses on visual balance?", "options": ["Alignment", "Contrast", "Color", "Typography"], "answer": "Alignment"},
+        {"question": "Which file format is best for logos?", "options": ["SVG", "JPEG", "MP4", "DOCX"], "answer": "SVG"},
+        {"question": "What is the purpose of a style guide?", "options": ["Consistency in design", "Writing code", "Marketing", "User testing"], "answer": "Consistency in design"},
+        {"question": "What does DPI stand for?", "options": ["Dots Per Inch", "Designs Per Image", "Data Processing Index", "Document Print Info"], "answer": "Dots Per Inch"},
+        {"question": "Which color scheme uses shades of one color?", "options": ["Monochromatic", "Complementary", "Analogous", "Triadic"], "answer": "Monochromatic"},
+        {"question": "Which element guides users’ eyes?", "options": ["Visual hierarchy", "Typography", "Icon", "Wireframe"], "answer": "Visual hierarchy"},
+        {"question": "What is prototyping used for?", "options": ["Testing design flow", "Marketing", "Coding backend", "Hiring designers"], "answer": "Testing design flow"},
+        {"question": "Which tool is used for vector graphics?", "options": ["Adobe Illustrator", "Word", "Excel", "Photoshop"], "answer": "Adobe Illustrator"},
+        {"question": "Which principle improves readability?", "options": ["Typography", "Animation", "Color palette", "Wireframe"], "answer": "Typography"},
+        {"question": "Which format is best for web images?", "options": ["PNG", "PDF", "DOCX", "MP3"], "answer": "PNG"},
+        {"question": "What does UI stand for?", "options": ["User Interface", "Unique Interaction", "User Input", "Ultimate Interface"], "answer": "User Interface"},
+        {"question": "Which principle avoids clutter?", "options": ["White space", "Typography", "Contrast", "Alignment"], "answer": "White space"},
+        {"question": "Which tool is used for mockups?", "options": ["Figma", "Python", "Excel", "Word"], "answer": "Figma"},
+        {"question": "Which is a common design deliverable?", "options": ["Wireframe", "Database schema", "API endpoint", "Marketing email"], "answer": "Wireframe"},
+        {"question": "What is the goal of UX design?", "options": ["Better user experience", "Faster coding", "More revenue", "Hiring designers"], "answer": "Better user experience"},
+        {"question": "Which design element adds emphasis?", "options": ["Contrast", "Whitespace", "Alignment", "Grid"], "answer": "Contrast"},
+        {"question": "Which is part of visual design?", "options": ["Color, typography, layout", "Backend logic", "Database structure", "SEO"], "answer": "Color, typography, layout"}
+    ],
+
+    "medium": [
+        {"question": "What is a user flow?", "options": ["Steps a user takes to complete a task", "Database flow", "Marketing flow", "Code flow"], "answer": "Steps a user takes to complete a task"},
+        {"question": "Which method helps test usability?", "options": ["Usability testing", "Unit testing", "Integration testing", "Regression testing"], "answer": "Usability testing"},
+        {"question": "Which principle ensures elements relate to each other?", "options": ["Proximity", "Contrast", "Color", "Typography"], "answer": "Proximity"},
+        {"question": "Which principle improves clarity of layout?", "options": ["Consistency", "Whitespace", "Contrast", "All of the above"], "answer": "All of the above"},
+        {"question": "Which design principle uses differences to highlight elements?", "options": ["Contrast", "Alignment", "Repetition", "Proximity"], "answer": "Contrast"},
+        {"question": "Which tool is used for interactive prototypes?", "options": ["Adobe XD", "Excel", "Word", "Notepad"], "answer": "Adobe XD"},
+        {"question": "What is card sorting used for?", "options": ["Organizing information", "Coding backend", "Hiring", "Marketing"], "answer": "Organizing information"},
+        {"question": "Which metric measures UX success?", "options": ["Task completion rate", "Revenue", "Downloads", "Employee productivity"], "answer": "Task completion rate"},
+        {"question": "Which principle ensures elements follow a visual path?", "options": ["Flow", "Contrast", "Alignment", "Color"], "answer": "Flow"},
+        {"question": "Which design principle emphasizes repetition?", "options": ["Repetition", "Proximity", "Contrast", "Hierarchy"], "answer": "Repetition"},
+        {"question": "Which method helps test early design ideas?", "options": ["Wireframe testing", "Unit testing", "Regression testing", "SEO analysis"], "answer": "Wireframe testing"},
+        {"question": "Which principle improves reading comfort?", "options": ["Line spacing", "Color", "Contrast", "Whitespace"], "answer": "Line spacing"},
+        {"question": "Which type of design focuses on interaction?", "options": ["Interaction design", "Visual design", "Graphic design", "Branding"], "answer": "Interaction design"},
+        {"question": "Which principle aligns elements to create structure?", "options": ["Alignment", "Contrast", "Repetition", "Proximity"], "answer": "Alignment"},
+        {"question": "Which method gathers user feedback early?", "options": ["User interviews", "Unit tests", "Database tests", "SEO audit"], "answer": "User interviews"},
+        {"question": "Which principle guides visual hierarchy?", "options": ["Size and color", "Whitespace", "Alignment", "Typography"], "answer": "Size and color"},
+        {"question": "Which tool is used for graphic design?", "options": ["Adobe Photoshop", "Excel", "Word", "Figma"], "answer": "Adobe Photoshop"},
+        {"question": "Which principle improves navigation clarity?", "options": ["Consistency", "Contrast", "Proximity", "Repetition"], "answer": "Consistency"},
+        {"question": "Which method tests multiple design variations?", "options": ["A/B testing", "Unit testing", "Code review", "Regression testing"], "answer": "A/B testing"},
+        {"question": "Which design artifact communicates user flow?", "options": ["Flowchart", "Database schema", "Wireframe", "API doc"], "answer": "Flowchart"}
+    ],
+
+    "hard": [
+        {"question": "Which design method quantifies usability issues?", "options": ["Heuristic evaluation", "Wireframing", "Prototyping", "Card sorting"], "answer": "Heuristic evaluation"},
+        {"question": "Which technique measures visual attention?", "options": ["Eye-tracking", "Click tracking", "Unit testing", "Surveys"], "answer": "Eye-tracking"},
+        {"question": "Which principle balances visual weight?", "options": ["Visual balance", "Contrast", "Alignment", "Hierarchy"], "answer": "Visual balance"},
+        {"question": "Which analysis evaluates design efficiency?", "options": ["Task analysis", "SWOT", "Market research", "Financial analysis"], "answer": "Task analysis"},
+        {"question": "Which principle organizes elements for readability?", "options": ["Hierarchy", "Contrast", "Alignment", "Repetition"], "answer": "Hierarchy"},
+        {"question": "Which method evaluates accessibility?", "options": ["Accessibility audit", "Unit testing", "A/B testing", "Flowchart"], "answer": "Accessibility audit"},
+        {"question": "Which tool tracks design system components?", "options": ["Figma library", "Excel", "Word", "PowerPoint"], "answer": "Figma library"},
+        {"question": "Which analysis evaluates task efficiency?", "options": ["Cognitive walkthrough", "SWOT", "RACI", "Unit testing"], "answer": "Cognitive walkthrough"},
+        {"question": "Which framework defines design patterns?", "options": ["Atomic Design", "MoSCoW", "RICE", "SWOT"], "answer": "Atomic Design"},
+        {"question": "Which metric measures usability errors?", "options": ["Error rate", "Revenue", "Downloads", "Time on site"], "answer": "Error rate"},
+        {"question": "Which principle focuses on grouping related elements?", "options": ["Proximity", "Contrast", "Alignment", "Whitespace"], "answer": "Proximity"},
+        {"question": "Which method measures learnability?", "options": ["User testing", "A/B testing", "Regression testing", "Unit testing"], "answer": "User testing"},
+        {"question": "Which principle guides consistent navigation?", "options": ["Consistency", "Alignment", "Hierarchy", "Contrast"], "answer": "Consistency"},
+        {"question": "Which technique validates interaction design?", "options": ["Clickable prototype", "Wireframe", "Card sorting", "Flowchart"], "answer": "Clickable prototype"},
+        {"question": "Which principle ensures legible typography?", "options": ["Font size, spacing, contrast", "Color palette", "Hierarchy", "Alignment"], "answer": "Font size, spacing, contrast"},
+        {"question": "Which framework supports modular UI components?", "options": ["Atomic Design", "SWOT", "RICE", "MoSCoW"], "answer": "Atomic Design"},
+        {"question": "Which method evaluates cognitive load?", "options": ["Usability testing", "A/B testing", "Regression testing", "Unit testing"], "answer": "Usability testing"},
+        {"question": "Which technique measures task completion time?", "options": ["Time-on-task study", "Surveys", "Card sorting", "Heuristic evaluation"], "answer": "Time-on-task study"},
+        {"question": "Which principle guides visual grouping and hierarchy?", "options": ["Gestalt principles", "Contrast", "Alignment", "Repetition"], "answer": "Gestalt principles"},
+        {"question": "Which analysis identifies design friction points?", "options": ["UX audit", "Unit testing", "Regression testing", "SEO audit"], "answer": "UX audit"}
+    ],
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Help & Support</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: #f4f6f9;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    max-width: 900px;
+    margin-top: 60px;
+}
+
+/* Card */
+.card {
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+/* Section Titles */
+.section-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Text */
+.section-text {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Contact Box */
+.contact-box {
+    background: #0d6efd;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.contact-box a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Back Button */
+.back-btn {
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 class="mb-4">💬 Help & Support</h2>
+    <p class="text-muted mb-4">We're here to help you get the most out of Hirely.</p>
+
+    <!-- About -->
+    <div class="card">
+        <h5 class="section-title">📌 About Hirely</h5>
+        <p class="section-text">
+            Hirely is an AI-powered interview preparation platform designed to help users improve their skills through mock tests,
+            real-time interview practice, and resume analysis. Our goal is to make job preparation smarter, faster, and more effective.
+        </p>
+    </div>
+
+    <!-- How to Use -->
+    <div class="card">
+        <h5 class="section-title">🚀 How to Use the Platform</h5>
+        <p class="section-text">
+            Start by selecting your role and experience level. You can take mock tests, practice with our AI chatbot,
+            and analyze your resume. Your performance is tracked so you can continuously improve.
+        </p>
+    </div>
+
+    <!-- Common Issues -->
+    <div class="card">
+        <h5 class="section-title">⚠ Common Issues</h5>
+        <p class="section-text">
+            If you are facing issues such as login problems, test not loading, or slow performance, try refreshing the page
+            or clearing your browser cache. Ensure you have a stable internet connection for the best experience.
+        </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-box">
+        <h5>📞 Contact Support</h5>
+        <p>
+            If you need further assistance, feel free to reach out to us:
+        </p>
+        <p>
+            📧 Email: <a href="mailto:support@hirely.com">support@hirely.com</a><br>
+            📱 Phone: +91 98765 43210<br>
+            🕒 Support Hours: Mon - Fri (9 AM - 6 PM)
+        </p>
+    </div>
+
+    <!-- Back -->
+    <a href="{{ url_for('home') }}" class="btn btn-outline-primary back-btn">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>

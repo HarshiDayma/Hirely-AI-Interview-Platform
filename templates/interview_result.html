@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview Analysis</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        /* 🔷 Navbar */
+        .navbar {
+            background: #007bff;
+            color: white;
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .score {
+            font-size: 36px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .progress {
+            height: 10px;
+            background: #ddd;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #007bff;
+        }
+
+        ul {
+            text-align: left;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔷 Navbar -->
+<div class="navbar">
+    Hirely - Interview Analysis
+</div>
+
+<div class="container">
+
+    <h2>📊 Your Performance Report</h2>
+
+    {% if no_data %}
+        <h3>No interview data found ❌</h3>
+    {% else %}
+
+    <!-- 🔥 SUMMARY GRID -->
+    <div class="grid">
+
+        <!-- Confidence -->
+        <div class="card">
+            <h3>Confidence</h3>
+            <div class="score">{{ analysis.confidence }}%</div>
+            <div class="progress">
+                <div class="progress-bar" style="width: {{ analysis.confidence }}%"></div>
+            </div>
+        </div>
+
+        <!-- Tone -->
+        <div class="card">
+            <h3>Tone</h3>
+            <p>{{ analysis.tone }}</p>
+        </div>
+
+        <!-- Volume -->
+        <div class="card">
+            <h3>Volume</h3>
+            <p>{{ analysis.volume }}</p>
+        </div>
+
+        <!-- Eye Contact -->
+        <div class="card">
+            <h3>Eye Contact</h3>
+            <p>{{ analysis.eye_contact }}</p>
+        </div>
+
+    </div>
+
+    <!-- 🔥 Suggestions -->
+    <div class="card">
+        <h3>🚀 Suggestions to Improve</h3>
+        <ul>
+            {% for tip in analysis.suggestions %}
+                <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- 🔥 Detailed Feedback -->
+    <div class="card">
+        <h3>📌 Detailed Question-wise Feedback</h3>
+
+        {% for r in results %}
+            <p><b>Question {{ loop.index }}</b></p>
+
+            <ul>
+                <li>Confidence: {{ r.confidence }}%</li>
+                <li>Tone: {{ r.tone }}</li>
+                <li>Volume: {{ r.volume }}</li>
+                <li>Eye Contact: {{ r.eye_contact }}</li>
+            </ul>
+
+            <hr>
+        {% endfor %}
+    </div>
+
+    <!-- 🔥 Action Buttons -->
+    <div style="text-align:center; margin-top:20px;">
+        <a href="{{ url_for('home') }}" class="btn">🏠 Back to Home</a>
+        <a href="{{ url_for('live_interview') }}" class="btn">🎥 Practice Again</a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

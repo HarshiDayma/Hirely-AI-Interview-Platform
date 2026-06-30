@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Live Interview</title>
+
+    <!-- TensorFlow -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+
+    <!-- Object Detection -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .start {
+            background: green;
+            color: white;
+        }
+
+        .stop {
+            background: red;
+            color: white;
+        }
+
+        .progress {
+            height: 10px;
+            background: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #007bff;
+            width: 0%;
+        }
+
+        #status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #warningBox {
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🎥 AI Live Video Interview</h2>
+
+    <!-- Question -->
+    <div class="card">
+
+        <h3 id="question">
+            Click Start to Begin
+        </h3>
+
+        <p>
+            Question
+            <span id="qIndex">0</span> /
+            <span id="totalQ">0</span>
+        </p>
+
+    </div>
+
+    <!-- Video -->
+    <div class="card">
+
+        <video
+            id="video"
+            autoplay
+            muted
+            playsinline>
+        </video>
+
+        <!-- Hidden canvas for AI -->
+        <canvas
+            id="canvas"
+            style="display:none;">
+        </canvas>
+
+        <p id="warningBox"></p>
+
+    </div>
+
+    <!-- Controls -->
+    <div class="card">
+
+        <button
+            id="startBtn"
+            class="start"
+            onclick="startInterview()">
+
+            Start Interview
+
+        </button>
+
+        <button
+            class="stop"
+            onclick="stopRecording()">
+
+            Stop
+
+        </button>
+
+        <p id="timer">00:00</p>
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                id="progressBar">
+            </div>
+
+        </div>
+
+        <p id="status">
+            Initializing camera...
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+    // ==========================
+    // VARIABLES
+    // ==========================
+
+    let mediaRecorder;
+
+    let streamRef;
+
+    let chunks = [];
+
+    let timerInterval;
+
+    let detectionInterval;
+
+    let seconds = 0;
+
+    let currentQuestion = 0;
+
+    let maxTime = 30;
+
+    let objectModel;
+
+    let violations = 0;
+
+    let switchWarnings = 0;
+
+    // ==========================
+    // QUESTIONS
+    // ==========================
+
+    const questions = [
+
+        "Tell me about yourself",
+        "What are your strengths and weaknesses?",
+        "Why should we hire you?",
+        "Describe a challenging situation you faced and how you handled it",
+        "Where do you see yourself in 5 years?",
+        "Why do you want to work with us?",
+        "Tell me about a time you made a mistake and what you learned",
+        "Describe a time you worked in a team successfully",
+        "How do you handle pressure or tight deadlines?",
+        "Give an example of when you showed leadership",
+        "Tell me about a time you failed and how you recovered",
+        "How do you prioritize tasks when everything is important?",
+        "Describe a conflict you had at work and how you resolved it",
+        "Tell me about a project you are proud of",
+        "How do you stay organized?",
+        "What motivates you?",
+        "How do you handle criticism?",
+        "Describe a time you had to adapt to change",
+        "How do you handle multiple tasks at the same time?",
+        "What is your approach to problem-solving?",
+        "Tell me about a time you went above and beyond for a project",
+        "How do you handle disagreements with colleagues or managers?",
+        "Describe a situation where you had to learn something quickly",
+        "How do you deal with failure?",
+        "What are your career goals?",
+        "Why did you choose this field?",
+        "Describe a time when you had to make a tough decision",
+        "How do you handle repetitive or boring tasks?",
+        "Tell me about a time you received constructive feedback and acted on it",
+        "What are your hobbies and interests outside of work?"
+    ];
+
+    document.getElementById("totalQ")
+        .innerText = questions.length;
+
+    // ==========================
+    // INIT CAMERA
+    // ==========================
+
+    async function initCamera() {
+
+        try {
+
+            // CAMERA ACCESS
+            const stream =
+                await navigator.mediaDevices.getUserMedia({
+
+                    video: true,
+                    audio: true
+                });
+
+            streamRef = stream;
+
+            const video =
+                document.getElementById("video");
+
+            video.srcObject = stream;
+
+            await video.play();
+
+            // RECORDER
+            mediaRecorder =
+                new MediaRecorder(stream);
+
+            mediaRecorder.ondataavailable = e => {
+
+                if (e.data.size > 0) {
+
+                    chunks.push(e.data);
+                }
+            };
+
+            mediaRecorder.onstop = () => {
+
+                const blob =
+                    new Blob(chunks, {
+
+                        type: "video/webm"
+                    });
+
+                sendToServer(
+                    blob,
+                    currentQuestion
+                );
+
+                chunks = [];
+            };
+
+            // LOAD AI MODEL
+            document.getElementById("status")
+                .innerText = "Loading AI...";
+
+            objectModel =
+                await cocoSsd.load();
+
+            console.log("AI Loaded");
+
+            document.getElementById("status")
+                .innerText = "Ready ✅";
+
+        } catch (err) {
+
+            console.error(err);
+
+            document.getElementById("status")
+                .innerText =
+                "Camera access denied ❌";
+        }
+    }
+
+    initCamera();
+
+    // ==========================
+    // START INTERVIEW
+    // ==========================
+
+    function startInterview() {
+
+        if (!mediaRecorder) {
+
+            alert("Camera not ready yet!");
+
+            return;
+        }
+
+        currentQuestion = 0;
+
+        violations = 0;
+
+        startObjectDetection();
+
+        nextQuestion();
+    }
+
+    // ==========================
+    // NEXT QUESTION
+    // ==========================
+
+    function nextQuestion() {
+
+        if (currentQuestion >= questions.length) {
+
+            document.getElementById("status")
+                .innerText =
+                "Interview Completed ✅";
+
+            clearInterval(
+                detectionInterval
+            );
+
+            setTimeout(() => {
+
+                window.location.href =
+                    "/interview_result";
+
+            }, 2000);
+
+            return;
+        }
+
+        document.getElementById("question")
+            .innerText =
+            questions[currentQuestion];
+
+        document.getElementById("qIndex")
+            .innerText =
+            currentQuestion + 1;
+
+        startRecording();
+    }
+
+    // ==========================
+    // START RECORDING
+    // ==========================
+
+    function startRecording() {
+
+        if (
+            mediaRecorder.state ===
+            "recording"
+        ) return;
+
+        chunks = [];
+
+        mediaRecorder.start();
+
+        startTimer();
+
+        document.getElementById("status")
+            .innerText =
+            "Recording...";
+    }
+
+    // ==========================
+    // STOP RECORDING
+    // ==========================
+
+    function stopRecording() {
+
+        if (
+            mediaRecorder &&
+            mediaRecorder.state !==
+            "inactive"
+        ) {
+
+            mediaRecorder.stop();
+        }
+
+        clearInterval(
+            timerInterval
+        );
+
+        document.getElementById("status")
+            .innerText =
+            "Processing...";
+    }
+
+    // ==========================
+    // TIMER
+    // ==========================
+
+    function startTimer() {
+
+        seconds = 0;
+
+        clearInterval(timerInterval);
+
+        timerInterval = setInterval(() => {
+
+            seconds++;
+
+            let min = String(
+                Math.floor(seconds / 60)
+            ).padStart(2, '0');
+
+            let sec = String(
+                seconds % 60
+            ).padStart(2, '0');
+
+            document.getElementById("timer")
+                .innerText =
+                `${min}:${sec}`;
+
+            let progress =
+                (seconds / maxTime) * 100;
+
+            document.getElementById("progressBar")
+                .style.width =
+                progress + "%";
+
+            // NEXT QUESTION
+            if (seconds >= maxTime) {
+
+                stopRecording();
+
+                setTimeout(() => {
+
+                    currentQuestion++;
+
+                    nextQuestion();
+
+                }, 1500);
+            }
+
+        }, 1000);
+    }
+
+    // ==========================
+    // OBJECT DETECTION
+    // ==========================
+
+    function startObjectDetection() {
+
+        detectionInterval =
+            setInterval(async () => {
+
+            const video =
+                document.getElementById("video");
+
+            const canvas =
+                document.getElementById("canvas");
+
+            const ctx =
+                canvas.getContext("2d");
+
+            canvas.width =
+                video.videoWidth;
+
+            canvas.height =
+                video.videoHeight;
+
+            ctx.drawImage(
+                video,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            // DETECT OBJECTS
+            const predictions =
+                await objectModel.detect(canvas);
+
+            console.log(predictions);
+
+            let personCount = 0;
+
+            const bannedObjects = [
+
+                "cell phone",
+
+                "laptop",
+
+                "tv",
+
+                "remote"
+            ];
+
+            for (let obj of predictions) {
+
+                console.log(obj.class);
+
+                // PERSON COUNT
+                if (obj.class === "person") {
+
+                    personCount++;
+                }
+
+                // BANNED OBJECTS
+                if (
+                    bannedObjects.includes(
+                        obj.class
+                    )
+                ) {
+
+                    giveWarning(
+                        obj.class +
+                        " detected"
+                    );
+
+                    return;
+                }
+            }
+
+            // MULTIPLE PERSONS
+            if (personCount > 1) {
+
+                giveWarning(
+                    "Multiple persons detected"
+                );
+            }
+
+        }, 3000);
+    }
+
+    // ==========================
+    // WARNING FUNCTION
+    // ==========================
+
+    function giveWarning(message) {
+
+        violations++;
+
+        document.getElementById("warningBox")
+            .innerText =
+            "⚠ " + message;
+
+        alert(
+            "⚠ " +
+            message +
+            "\n\nWarnings: " +
+            violations +
+            "/3"
+        );
+
+        // TERMINATE AFTER 3
+        if (violations >= 3) {
+
+            alert(
+                "Interview Terminated!"
+            );
+
+            stopRecording();
+
+            clearInterval(
+                detectionInterval
+            );
+
+            // STOP CAMERA
+            if (streamRef) {
+
+                streamRef.getTracks().forEach(track => {
+
+                    track.stop();
+                });
+            }
+
+            window.location.href =
+                "/terminated";
+        }
+    }
+
+    // ==========================
+    // TAB SWITCH DETECTION
+    // ==========================
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+        if (document.hidden) {
+
+            switchWarnings++;
+
+            alert(
+                "⚠ Tab Switching Detected!\n\n" +
+                "Warnings: " +
+                switchWarnings +
+                "/3"
+            );
+
+            document.getElementById("warningBox")
+                .innerText =
+                "⚠ Tab Switching Detected";
+
+            if (switchWarnings >= 3) {
+
+                alert(
+                    "Interview Terminated!"
+                );
+
+                stopRecording();
+
+                if (streamRef) {
+
+                    streamRef.getTracks().forEach(track => {
+
+                        track.stop();
+                    });
+                }
+
+                window.location.href =
+                    "/terminated";
+            }
+        }
+    });
+
+    // ==========================
+    // SEND VIDEO TO SERVER
+    // ==========================
+
+    function sendToServer(blob, questionIndex) {
+
+        const formData =
+            new FormData();
+
+        formData.append(
+            "video",
+            blob
+        );
+
+        formData.append(
+            "question",
+            questionIndex
+        );
+
+        fetch("/upload_video", {
+
+            method: "POST",
+
+            body: formData
+
+        })
+        .then(res => res.json())
+        .then(data => {
+
+            console.log(
+                "Uploaded Q" +
+                questionIndex
+            );
+
+        })
+        .catch(err =>
+            console.error(err)
+        );
+    }
+
+</script>
+
+</body>
+</html>

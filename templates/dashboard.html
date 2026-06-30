@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #343541;
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: #444654;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .full-width {
+            grid-column: span 3;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 300px !important;
+        }
+
+        .highlight {
+            font-size: 22px;
+            font-weight: bold;
+            color: #10a37f;
+        }
+
+        /* Progress Bar */
+        .progress {
+            background: #555;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: #28a745;
+            color: white;
+            padding: 5px;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #10a37f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0e8c68;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📊 Your Performance Dashboard</h2>
+
+<div class="grid">
+
+    <!-- Average Score -->
+    <div class="card">
+        <h3>Average Score</h3>
+        <div class="highlight">{{ avg_score }}/10</div>
+    </div>
+
+    <!-- Latest Score -->
+    <div class="card">
+        <h3>Latest Score</h3>
+        <div class="highlight">{{ latest_score }}/10</div>
+    </div>
+
+    <!-- Level -->
+    <div class="card">
+        <h3>Hiring Prediction</h3>
+        <div class="highlight">{{ job_probability }}% ({{ level }})</div>
+        <p style="margin-top:10px; font-size:14px; color:#ccc;">{{ job_message }}</p>
+    </div>
+
+    <!-- Total Attempts -->
+    <div class="card">
+        <h3>Total Attempts</h3>
+        <div class="highlight">{{ total_sessions }}</div>
+    </div>
+
+    <!-- Mock Tests -->
+    <div class="card">
+        <h3>Mock Tests</h3>
+        <p>Total: {{ total_tests }}</p>
+        <p>Best Score: {{ best_score }}</p>
+    </div>
+
+    <!-- Video Confidence -->
+    <div class="card">
+        <h3>Video Confidence</h3>
+        <div class="highlight">{{ avg_confidence }}%</div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="card full-width">
+        <h3>Overall Progress</h3>
+        <div class="progress">
+            <div class="progress-bar" style="width: {{ avg_score * 10 }}%">
+                {{ avg_score * 10 }}%
+            </div>
+        </div>
+    </div>
+
+    <!-- Correct vs Wrong Pie Chart -->
+    <div class="card">
+        <h3>Correct vs Wrong</h3>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <!-- Score Progress Line Chart -->
+    <div class="card">
+        <h3>Score Progress</h3>
+        <canvas id="scoreChart"></canvas>
+    </div>
+
+    <!-- Confidence Trend -->
+    <div class="card">
+        <h3>Confidence Trend</h3>
+        <canvas id="confidenceChart"></canvas>
+    </div>
+
+    <!-- Attempts Distribution Bar Chart -->
+    <div class="card full-width">
+        <h3>Attempts Distribution</h3>
+        <canvas id="attemptChart"></canvas>
+    </div>
+
+</div>
+
+
+<script>
+    const scores = {{ scores|safe }};
+    const labels = {{ labels|safe }};
+    const confidenceData = Array(scores.length).fill({{ avg_confidence }});
+
+    // LINE CHART: Score Progress
+    new Chart(document.getElementById('scoreChart'), {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Scores',
+                data: scores,
+                borderColor: '#10a37f',
+                backgroundColor: 'rgba(16, 163, 127, 0.2)',
+                borderWidth: 2,
+                tension: 0.3
+            }]
+        }
+    });
+
+    // BAR CHART: Attempts Distribution
+    new Chart(document.getElementById('attemptChart'), {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Attempts Score',
+                data: scores,
+                backgroundColor: '#28a745',
+                borderWidth: 1
+            }]
+        }
+    });
+
+    // PIE CHART: Correct vs Wrong
+    new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Correct', 'Wrong'],
+            datasets: [{
+                data: [{{ correct }}, {{ wrong }}],
+                backgroundColor: ['#10a37f', '#dc3545']
+            }]
+        }
+    });
+
+    // LINE CHART: Confidence Trend
+    new Chart(document.getElementById('confidenceChart'), {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Confidence',
+                data: confidenceData,
+                borderColor: '#007bff',
+                backgroundColor: 'rgba(0, 123, 255, 0.2)',
+                borderWidth: 2,
+                tension: 0.3
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

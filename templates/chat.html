@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Interview Chatbot</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #343541;
+            color: white;
+        }
+
+        /* 🔥 MAIN LAYOUT */
+        .app-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* 🔥 SIDEBAR */
+        .sidebar {
+            width: 240px;
+            background: #202123;
+            padding: 15px;
+            border-right: 1px solid #444;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 10px;
+        }
+
+        .new-chat {
+            width: 100%;
+            padding: 10px;
+            background: #10a37f;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .chat-history {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .chat-item {
+            padding: 10px;
+            background: #2a2b32;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .chat-item:hover {
+            background: #3a3b42;
+        }
+
+        /* 🔥 CHAT AREA */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-box {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;              /* 🔥 ADD THIS */
+            flex-direction: column; 
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            line-height: 1.5;
+        }
+
+        /* 🟣 Question */
+        .question-box {
+            background: #2c2f3f;
+            border-left: 4px solid #9c27b0;
+            align-self: flex-start;
+        }
+
+        /* 🟢 User Answer */
+        .user {
+            background: #10a37f;
+            align-self: flex-end;
+            color: white;
+            margin-left: auto;
+        }
+
+        /* 🔵 Feedback */
+        .feedback-box {
+            background: #1e3a5f;
+            border-left: 4px solid #4fc3f7;
+            color: #e3f2fd;
+            align-self: flex-start;
+        }
+
+        /* 🎯 Score Badge */
+        .score-badge {
+            display: inline-block;
+            background: #ff9800;
+            color: black;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* Input */
+        .input-box {
+            display: flex;
+            padding: 15px;
+            background: #40414f;
+        }
+
+        textarea {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            resize: none;
+        }
+
+        button {
+            margin-left: 10px;
+            padding: 10px 15px;
+            background: #10a37f;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+        background: transparent;
+        border: none;
+        color: #ff4d4d;
+        cursor: pointer;
+        float: right;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- 🔥 SIDEBAR -->
+    <div class="sidebar">
+        <h3>💬 Chats</h3>
+
+        <button onclick="window.location.href='/chat'" class="new-chat">
+            + New Chat
+        </button>
+
+        <div class="chat-history">
+            {% for s in sessions %}
+                <div class="chat-item">
+                    <a href="/chat/{{ s.id }}" style="text-decoration:none; color:white;">
+                        Chat {{ s.id }}
+                    </a>
+
+                    <form action="/delete_chat/{{ s.id }}" method="POST" style="display:inline;">
+                        <button class="delete-btn">🗑</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- 🔥 CHAT AREA -->
+    <div class="chat-container">
+        <form method="POST" action="/set_difficulty">
+             <select name="difficulty" onchange="this.form.submit()">
+                 <option value="easy">Easy</option>
+                 <option value="medium">Medium</option>
+                 <option value="hard">Hard</option>
+             </select>
+        </form>
+        <div class="chat-box">
+
+            <!-- 🔥 Difficulty Display -->
+        <div style="margin-bottom:10px; font-size:14px; color:#ccc;">
+             Difficulty: {{ session.get('difficulty', 'easy').capitalize() }}
+        </div>
+
+            {% for qa in qas %}
+
+                <!-- Question -->
+                <div class="message question-box">
+                    <strong>Q:</strong> {{ qa.question }}
+                </div>
+
+                <!-- Answer -->
+                <div class="message user">
+                    <strong>You:</strong> {{ qa.answer }}
+                    <div class="score-badge">🎯 {{ qa.score }}/10</div>
+                </div>
+
+                <!-- Feedback -->
+                <div class="message feedback-box">
+                    <strong>💡 Feedback:</strong>
+                    <p>{{ qa.feedback | replace('\n', '<br>') | safe }}</p>
+                </div>
+
+            {% endfor %}
+
+            <!-- Current Question -->
+            <div class="message question-box">
+                <strong>Question:</strong> {{ question }}
+            </div>
+
+        </div>
+
+        <!-- Input -->
+        <form method="POST" class="input-box">
+            <textarea name="answer" rows="2" placeholder="Type your answer..." required></textarea>
+            <button type="submit">Send</button>
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Scripts -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const chatBox = document.querySelector('.chat-box');
+    if (chatBox) {
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    const textarea = document.querySelector("textarea");
+    if (textarea) {
+        textarea.addEventListener("keypress", function(e) {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                this.form.submit();
+            }
+        });
+    }
+
+});
+</script>
+
+</body>
+</html>

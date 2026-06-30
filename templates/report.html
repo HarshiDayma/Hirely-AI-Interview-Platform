@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Final Report</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #343541;
+            color: white;
+            padding: 20px;
+        }
+
+        .card {
+            background: #444654;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .score {
+            font-size: 24px;
+            color: #10a37f;
+        }
+
+        .weak {
+            color: #ff6b6b;
+        }
+
+        .strong {
+            color: #4caf50;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📊 Interview Report</h1>
+
+<div class="card">
+    <h2 class="score">Overall Score: {{ avg_score }}/10</h2>
+    <p>Total Questions: {{ total_questions }}</p>
+</div>
+
+<div class="card">
+    <h3 class="strong">✅ Strengths</h3>
+    <ul>
+        {% for s in strengths %}
+            <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h3 class="weak">⚠️ Areas to Improve</h3>
+    <ul>
+        {% for w in weak_areas %}
+            <li>{{ w }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h3>🎯 Guidance</h3>
+
+    {% if avg_score >= 8 %}
+        <p>You are doing excellent! Focus on advanced topics and real-world applications.</p>
+    {% elif avg_score >= 6 %}
+        <p>You have a good base. Practice more and improve weak areas.</p>
+    {% else %}
+        <p>You need strong improvement. Focus on fundamentals and practice daily.</p>
+    {% endif %}
+</div>
+
+<a href="/new_chat">
+    <button>Start New Interview</button>
+</a>
+<a href="/dashboard">
+    <button>Go to Dashboard</button>
+</a>
+</body>
+</html>
